@@ -1,0 +1,38 @@
+name: examples
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+# The smoke tests need a Poofbox MCP token: add it as the repository secret POOFBOX_TOKEN.
+# Without it, every step after checkout is skipped and the run stays green.
+env:
+  POOFBOX_TOKEN: ${{ secrets.POOFBOX_TOKEN }}
+
+jobs:
+  playwright:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: playwright } }
+    steps:
+      - uses: actions/checkout@v4
+      - if: env.POOFBOX_TOKEN != ''
+        uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - if: env.POOFBOX_TOKEN != ''
+        run: npm install
+      - if: env.POOFBOX_TOKEN != ''
+        run: npx playwright test tests/smoke.spec.ts
+
+  pytest:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: pytest } }
+    steps:
+      - uses: actions/checkout@v4
+      - if: env.POOFBOX_TOKEN != ''
+        uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - if: env.POOFBOX_TOKEN != ''
+        run: pip install -r requirements.txt
+      - if: env.POOFBOX_TOKEN != ''
+        run: pytest tests/test_smoke.py

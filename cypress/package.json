@@ -1,0 +1,10 @@
+{
+  "name": "poofbox-example-cypress",
+  "private": true,
+  "scripts": { "test": "cypress run" },
+  "devDependencies": {
+    "cypress": "^13.15.0",
+    "poofbox": "^0.3.0",
+    "typescript": "^5.6.0"
+  }
+}

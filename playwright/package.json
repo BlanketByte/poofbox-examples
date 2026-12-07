@@ -1,0 +1,10 @@
+{
+  "name": "poofbox-example-playwright",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "playwright test" },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "poofbox": "^0.3.0"
+  }
+}
